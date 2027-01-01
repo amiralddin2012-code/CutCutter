@@ -13,9 +13,11 @@
     <string name="status_ready">اختر فيديو للبدء.</string>
     <string name="status_video_loaded">تم تحميل الفيديو. حدد نقطتي البداية والنهاية.</string>
     <string name="status_exporting">جارٍ تصدير الفيديو… يرجى الانتظار.</string>
-    <string name="status_export_complete">تم الحفظ في: %1$s</string>
-    <string name="status_export_toast">اكتمل تصدير الفيديو.</string>
+    <string name="status_export_complete">تم حفظ الفيديو في المعرض داخل Movies/CutCutter.</string>
+    <string name="status_export_toast">تم حفظ الفيديو في معرض الهاتف.</string>
     <string name="error_preview">تعذرت معاينة هذا الفيديو على الجهاز.</string>
-    <string name="error_invalid_range">أدخل نطاقاً صحيحاً: يجب أن تكون النهاية بعد البداية.</string>
+    <string name="error_invalid_range">أدخل نطاقاً صحيحاً ضمن مدة الفيديو.</string>
     <string name="error_export_failed">فشل التصدير: %1$s</string>
+    <string name="error_save_failed">تعذر حفظ الفيديو الناتج: %1$s</string>
+    <string name="error_gallery_unavailable">مجلد حفظ الفيديو في المعرض غير متاح.</string>
 </resources>

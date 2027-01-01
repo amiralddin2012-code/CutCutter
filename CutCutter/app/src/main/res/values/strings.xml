@@ -13,9 +13,11 @@
     <string name="status_ready">Choose a video to begin.</string>
     <string name="status_video_loaded">Video loaded. Set the start and end points.</string>
     <string name="status_exporting">Exporting video… please wait.</string>
-    <string name="status_export_complete">Saved to: %1$s</string>
-    <string name="status_export_toast">Video export completed.</string>
+    <string name="status_export_complete">Video saved to Movies/CutCutter in your gallery.</string>
+    <string name="status_export_toast">Video saved to your gallery.</string>
     <string name="error_preview">This video cannot be previewed on this device.</string>
-    <string name="error_invalid_range">Enter a valid range: end must be greater than start.</string>
+    <string name="error_invalid_range">Enter a valid range within the video duration.</string>
     <string name="error_export_failed">Export failed: %1$s</string>
+    <string name="error_save_failed">Could not save the exported video: %1$s</string>
+    <string name="error_gallery_unavailable">The gallery storage destination is unavailable.</string>
 </resources>
