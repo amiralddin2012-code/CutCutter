@@ -21,7 +21,7 @@ jobs:
           gradle-version: '8.7'
       - name: Expand supplied project archive without overwriting tracked fixes
         run: unzip -n CutCutter.zip -d .
-      - name: Build debug APK
+      - name: Build and package debug APK
         working-directory: CutCutter
         run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
