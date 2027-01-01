@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CutCutter</string>
-    <string name="app_tagline">Fast and precise video &amp; image trimmer</string>
-    <string name="action_select_media">Select Video or Image</string>
-    <string name="action_media_selected">Choose another file</string>
-    <string name="selected_media">Selected: %1$s</string>
-    <string name="selected_media_fallback">Media file</string>
-    <string name="status_ready">Choose a video or image to begin.</string>
-    <string name="status_media_selected">Media selected successfully</string>
+    <string name="app_tagline">Fast and precise video trimmer</string>
+    <string name="action_select_video">Select video</string>
+    <string name="action_choose_another">Choose another video</string>
+    <string name="action_export_cut">Export trimmed video</string>
+    <string name="label_duration_empty">Duration: —</string>
+    <string name="label_trim_range">Trim range (seconds)</string>
+    <string name="label_start_seconds">Start (seconds)</string>
+    <string name="label_end_seconds">End (seconds)</string>
+    <string name="video_duration">Video duration: %1$s</string>
+    <string name="status_ready">Choose a video to begin.</string>
+    <string name="status_video_loaded">Video loaded. Set the start and end points.</string>
+    <string name="status_exporting">Exporting video… please wait.</string>
+    <string name="status_export_complete">Saved to: %1$s</string>
+    <string name="status_export_toast">Video export completed.</string>
+    <string name="error_preview">This video cannot be previewed on this device.</string>
+    <string name="error_invalid_range">Enter a valid range: end must be greater than start.</string>
+    <string name="error_export_failed">Export failed: %1$s</string>
 </resources>
