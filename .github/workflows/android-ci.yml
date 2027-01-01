@@ -1,0 +1,32 @@
+name: CutCutter Android CI
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Expand supplied project archive without overwriting tracked fixes
+        run: unzip -n CutCutter.zip -d .
+      - name: Build debug APK
+        working-directory: CutCutter
+        run: gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CutCutter-debug-apk
+          path: CutCutter/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
