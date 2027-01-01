@@ -21,6 +21,7 @@ class MainActivity : AppCompatActivity() {
     private var selectedVideo: Uri? = null
     private var transformer: Transformer? = null
     private var exporting = false
+    private var videoDurationSeconds = 0
 
     private val videoPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) loadVideo(uri)
@@ -38,13 +39,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadVideo(uri: Uri) {
         selectedVideo = uri
-        binding.videoPreview.setVideoURI(uri)
         binding.videoPreview.setOnPreparedListener { player ->
             player.isLooping = false
-            val durationSeconds = (player.duration / 1000).coerceAtLeast(1)
+            videoDurationSeconds = (player.duration / 1000).coerceAtLeast(1)
             binding.etStartSeconds.setText("0")
-            binding.etEndSeconds.setText(durationSeconds.toString())
-            binding.tvDuration.text = getString(R.string.video_duration, formatTime(durationSeconds))
+            binding.etEndSeconds.setText(videoDurationSeconds.toString())
+            binding.tvDuration.text = getString(R.string.video_duration, formatTime(videoDurationSeconds))
             binding.btnExport.isEnabled = true
             binding.tvStatus.text = getString(R.string.status_video_loaded)
         }
@@ -52,6 +52,7 @@ class MainActivity : AppCompatActivity() {
             binding.tvStatus.text = getString(R.string.error_preview)
             true
         }
+        binding.videoPreview.setVideoURI(uri)
         binding.videoPreview.start()
         binding.videoPreview.pause()
         binding.btnStartCut.text = getString(R.string.action_choose_another)
@@ -62,13 +63,16 @@ class MainActivity : AppCompatActivity() {
         if (exporting) return
         val startSeconds = binding.etStartSeconds.text.toString().toLongOrNull()
         val endSeconds = binding.etEndSeconds.text.toString().toLongOrNull()
-        if (startSeconds == null || endSeconds == null || startSeconds < 0 || endSeconds <= startSeconds) {
+        if (startSeconds == null || endSeconds == null || startSeconds < 0 ||
+            endSeconds <= startSeconds || endSeconds > videoDurationSeconds
+        ) {
             binding.tvStatus.text = getString(R.string.error_invalid_range)
             return
         }
+
         val outputDir = getExternalFilesDir(Environment.DIRECTORY_MOVIES) ?: filesDir
         val cutDir = File(outputDir, "CutCutter").apply { mkdirs() }
-        val output = File.createTempFile("cut_", ".mp4", cutDir)
+        val output = File(cutDir, "cut_" + System.nanoTime() + ".mp4")
         val mediaItem = MediaItem.Builder()
             .setUri(uri)
             .setClippingConfiguration(
@@ -103,7 +107,7 @@ class MainActivity : AppCompatActivity() {
         } catch (error: Exception) {
             exporting = false
             binding.btnExport.isEnabled = true
-            output.delete()
+            if (output.exists()) output.delete()
             binding.tvStatus.text = getString(R.string.error_export_failed, error.localizedMessage ?: "Unknown error")
         }
     }
@@ -112,7 +116,7 @@ class MainActivity : AppCompatActivity() {
         String.format(Locale.getDefault(), "%d:%02d", seconds / 60, seconds % 60)
 
     override fun onDestroy() {
-        transformer?.cancel()
+        if (exporting) transformer?.cancel()
         super.onDestroy()
     }
 }
