@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CutCutter</string>
+    <string name="app_tagline">أداة سريعة ودقيقة لقص الفيديو والصور</string>
+    <string name="action_select_media">اختر فيديو أو صورة</string>
+    <string name="action_media_selected">اختيار ملف آخر</string>
+    <string name="selected_media">تم اختيار: %1$s</string>
+    <string name="selected_media_fallback">ملف وسائط</string>
+    <string name="status_ready">اختر فيديو أو صورة للبدء.</string>
+    <string name="status_media_selected">تم اختيار الملف بنجاح</string>
+</resources>
