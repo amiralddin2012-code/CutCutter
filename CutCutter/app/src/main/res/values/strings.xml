@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CutCutter</string>
+    <string name="app_tagline">Fast and precise video &amp; image trimmer</string>
+    <string name="action_select_media">Select Video or Image</string>
+    <string name="action_media_selected">Choose another file</string>
+    <string name="selected_media">Selected: %1$s</string>
+    <string name="selected_media_fallback">Media file</string>
+    <string name="status_ready">Choose a video or image to begin.</string>
+    <string name="status_media_selected">Media selected successfully</string>
+</resources>
